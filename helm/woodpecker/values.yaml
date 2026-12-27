@@ -166,14 +166,19 @@ server:
   topologySpreadConstraints: []
 
   livenessProbe:
-    timeoutSeconds: 10
+    httpGet:
+      path: /healthz
+      port: http
+    initialDelaySeconds: 10
     periodSeconds: 10
-    successThreshold: 1
     failureThreshold: 3
+
   readinessProbe:
-    timeoutSeconds: 10
+    httpGet:
+      path: /healthz
+      port: http
+    initialDelaySeconds: 10
     periodSeconds: 10
-    successThreshold: 1
     failureThreshold: 3
 
 additionalObjects: []

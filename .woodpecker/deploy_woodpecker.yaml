@@ -9,13 +9,10 @@ when:
     branch: wdn/helm
 
 matrix:
-  ENV: [prod3, prod4]
+  ENV: [prod4]
 
 steps:
   - name: deploy_woodpecker_prod4
-    when:
-      matrix:
-        ENV: prod4
     image: debian:trixie-slim
     environment:
       SECRETS_YAML:
